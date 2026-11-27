@@ -1,12 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="bg_main">#0F141C</color>
-    <color name="surface_card">#18202C</color>
-    <color name="surface_elevated">#222D3D</color>
-    <color name="border_subtle">#2C3A4E</color>
-    <color name="text_primary">#F1F5F9</color>
-    <color name="text_muted">#94A3B8</color>
-    <color name="accent_mobile">#F97316</color>
+    <color name="bg_main">#0D1224</color>
+    <color name="surface_card">#17203A</color>
+    <color name="surface_inner">#1F2B4D</color>
+    <color name="surface_elevated">#283760</color>
+    <color name="border_subtle">#2D3E6B</color>
+    <color name="text_primary">#F8FAFC</color>
+    <color name="text_secondary">#CBD5E1</color>
+    <color name="text_muted">#8A9BB8</color>
+    <color name="accent_mobile">#FF8A3D</color>
     <color name="accent_wifi">#38BDF8</color>
-    <color name="accent_green">#10B981</color>
+    <color name="accent_green">#34D399</color>
 </resources>

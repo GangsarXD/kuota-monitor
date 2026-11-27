@@ -49,8 +49,10 @@ class AppUsageAdapter : RecyclerView.Adapter<AppUsageAdapter.ViewHolder>() {
                 iconView.setImageResource(R.drawable.ic_app_logo)
             }
 
-            val pct = ((item.totalBytes * 100L) / maxBytes).toInt().coerceIn(3, 100)
-            progressBar.progress = pct
+            val totalPct = ((item.totalBytes * 100L) / maxBytes).toInt().coerceIn(4, 100)
+            val mobilePct = ((item.mobileBytes * 100L) / maxBytes).toInt().coerceIn(0, totalPct)
+            progressBar.progress = mobilePct
+            progressBar.secondaryProgress = totalPct
         }
     }
 }

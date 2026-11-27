@@ -28,6 +28,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var tvMobileValue: TextView
     private lateinit var tvWifiValue: TextView
     private lateinit var tvTotalValue: TextView
+    private lateinit var ratioBar: ProgressBar
     private lateinit var filterAll: TextView
     private lateinit var filterMobile: TextView
     private lateinit var filterWifi: TextView
@@ -47,6 +48,7 @@ class MainActivity : AppCompatActivity() {
         tvMobileValue = findViewById(R.id.tv_mobile_value)
         tvWifiValue = findViewById(R.id.tv_wifi_value)
         tvTotalValue = findViewById(R.id.tv_total_value)
+        ratioBar = findViewById(R.id.ratio_bar)
         filterAll = findViewById(R.id.filter_all)
         filterMobile = findViewById(R.id.filter_mobile)
         filterWifi = findViewById(R.id.filter_wifi)
@@ -133,6 +135,8 @@ class MainActivity : AppCompatActivity() {
             tvMobileValue.text = "0 MB"
             tvWifiValue.text = "0 MB"
             tvTotalValue.text = "Total gabungan: 0 MB"
+            ratioBar.progress = 0
+            ratioBar.secondaryProgress = 0
             cachedApps = emptyList()
             applyAppFilter()
             return
@@ -157,6 +161,16 @@ class MainActivity : AppCompatActivity() {
                 tvMobileValue.text = DataUsageHelper.formatBytes(totals.mobileBytes)
                 tvWifiValue.text = DataUsageHelper.formatBytes(totals.wifiBytes)
                 tvTotalValue.text = "Total gabungan: ${DataUsageHelper.formatBytes(totals.totalBytes)}"
+
+                if (totals.totalBytes > 0L) {
+                    val mobilePct = ((totals.mobileBytes * 100L) / totals.totalBytes).toInt().coerceIn(0, 100)
+                    ratioBar.progress = mobilePct
+                    ratioBar.secondaryProgress = 100
+                } else {
+                    ratioBar.progress = 0
+                    ratioBar.secondaryProgress = 0
+                }
+
                 cachedApps = apps
                 applyAppFilter()
             }

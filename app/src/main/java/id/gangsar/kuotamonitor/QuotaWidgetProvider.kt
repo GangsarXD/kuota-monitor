@@ -51,30 +51,40 @@ class QuotaWidgetProvider : AppWidgetProvider() {
             val hasAccess = DataUsageHelper.hasUsageAccess(context)
 
             if (hasAccess) {
-                val today = DataUsageHelper.getDeviceTotals(
-                    context,
-                    DataUsageHelper.getStartOfTodayMillis(),
-                    now
-                )
-                val month = DataUsageHelper.getDeviceTotals(
-                    context,
-                    DataUsageHelper.getStartOfMonthMillis(),
-                    now
-                )
+                val startToday = DataUsageHelper.getStartOfTodayMillis()
+                val startMonth = DataUsageHelper.getStartOfMonthMillis()
+                val today = DataUsageHelper.getDeviceTotals(context, startToday, now)
+                val month = DataUsageHelper.getDeviceTotals(context, startMonth, now)
 
                 views.setTextViewText(R.id.w_today_mobile, DataUsageHelper.formatBytes(today.mobileBytes))
                 views.setTextViewText(R.id.w_today_wifi, DataUsageHelper.formatBytes(today.wifiBytes))
+                views.setTextViewText(R.id.w_today_total, "Total ${DataUsageHelper.formatBytes(today.totalBytes)}")
+
                 views.setTextViewText(R.id.w_month_mobile, DataUsageHelper.formatBytes(month.mobileBytes))
                 views.setTextViewText(R.id.w_month_wifi, DataUsageHelper.formatBytes(month.wifiBytes))
+                views.setTextViewText(R.id.w_month_total, "Total ${DataUsageHelper.formatBytes(month.totalBytes)}")
+
+                val topApp = DataUsageHelper.getPerAppUsage(context, startToday, now).firstOrNull()
+                if (topApp != null) {
+                    views.setTextViewText(
+                        R.id.w_top_app,
+                        "${topApp.appName} (${DataUsageHelper.formatBytes(topApp.totalBytes)})"
+                    )
+                } else {
+                    views.setTextViewText(R.id.w_top_app, "Belum ada pemakaian")
+                }
 
                 val timeStr = SimpleDateFormat("HH:mm", Locale.getDefault()).format(Date(now))
-                views.setTextViewText(R.id.w_updated, "Update $timeStr ↻")
+                views.setTextViewText(R.id.w_updated, "$timeStr ↻")
             } else {
                 views.setTextViewText(R.id.w_today_mobile, "Izin")
-                views.setTextViewText(R.id.w_today_wifi, "Izin")
-                views.setTextViewText(R.id.w_month_mobile, "Ketuk untuk")
-                views.setTextViewText(R.id.w_month_wifi, "aktifkan")
-                views.setTextViewText(R.id.w_updated, "Butuh Izin Akses Data")
+                views.setTextViewText(R.id.w_today_wifi, "Nonaktif")
+                views.setTextViewText(R.id.w_today_total, "Ketuk")
+                views.setTextViewText(R.id.w_month_mobile, "Aktifkan")
+                views.setTextViewText(R.id.w_month_wifi, "Usage Access")
+                views.setTextViewText(R.id.w_month_total, "")
+                views.setTextViewText(R.id.w_top_app, "Ketuk widget untuk beri izin")
+                views.setTextViewText(R.id.w_updated, "Perlu Izin")
             }
 
             val openAppIntent = Intent(context, MainActivity::class.java)

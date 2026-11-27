@@ -6,12 +6,12 @@
     android:background="@drawable/bg_card"
     android:gravity="center_vertical"
     android:orientation="horizontal"
-    android:padding="12dp">
+    android:padding="13dp">
 
     <ImageView
         android:id="@+id/item_icon"
-        android:layout_width="40dp"
-        android:layout_height="40dp"
+        android:layout_width="42dp"
+        android:layout_height="42dp"
         android:contentDescription="Ikon aplikasi" />
 
     <LinearLayout
@@ -54,7 +54,7 @@
             android:id="@+id/item_detail"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
+            android:layout_marginTop="3dp"
             android:text="Seluler: 0 MB  ·  Wi-Fi: 0 MB"
             android:textColor="@color/text_muted"
             android:textSize="11sp" />
@@ -63,11 +63,12 @@
             android:id="@+id/item_progress"
             style="?android:attr/progressBarStyleHorizontal"
             android:layout_width="match_parent"
-            android:layout_height="4dp"
-            android:layout_marginTop="6dp"
+            android:layout_height="5dp"
+            android:layout_marginTop="7dp"
             android:max="100"
             android:progress="40"
-            android:progressTint="@color/accent_wifi" />
+            android:progressDrawable="@drawable/bg_ratio_bar"
+            android:secondaryProgress="0" />
     </LinearLayout>
 
 </LinearLayout>
